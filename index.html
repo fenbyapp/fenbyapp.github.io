@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fenby: Cozy Fox Adventure</title>
+<meta name="description" content="Check off small routines from your real day and your fox sets off to explore five cozy islands. A gentle game for iPhone with no ads and no account.">
+<link rel="canonical" href="https://fenbyapp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fenby: Cozy Fox Adventure">
+<meta property="og:description" content="Small routines, big adventures. Raise a fox, explore five islands and take your day one small step at a time.">
+<meta property="og:url" content="https://fenbyapp.github.io/">
+<meta property="og:image" content="https://fenbyapp.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8accfd">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/fox-idle.webp" as="image" media="(prefers-reduced-motion: no-preference)">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="hero scene day" id="hero">
+  <div class="sky"></div>
+
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#hero"><img src="img/apple-touch-icon.png" alt="" width="44" height="44">Fenby</a>
+    <a class="wide" href="#islands">Islands</a>
+    <a class="wide" href="#den">The den</a>
+    <a class="wide" href="#look">Screens</a>
+    <a href="support.html">Support</a>
+  </nav>
+
+  <div class="hero-copy wrap">
+    <h1>Small routines,<br>big adventures</h1>
+    <p class="lead">Check off something small from your real day and your fox sets off to explore. Try it right here.</p>
+    <p class="soon">Coming soon to iPhone</p>
+  </div>
+
+  <div class="forest">
+    <svg class="sun" viewBox="-38 -38 76 76" aria-hidden="true"><circle r="21" fill="#fee486"/><path d="M28 0h7M-28 0h-7M0 28v7M0-28v-7M19.8 19.8l5 5M-19.8-19.8l-5-5M19.8-19.8l5-5M-19.8 19.8l-5 5" stroke="#fee486" stroke-width="5" stroke-linecap="round"/></svg>
+    <img class="cloud c1" style="--w:92" src="img/cloud.svg" alt="">
+    <img class="cloud c2" style="--w:60" src="img/cloud.svg" alt="">
+    <img class="hills" src="img/hills-day.svg" alt="">
+    <div class="layer far"></div><div class="layer mid"></div><div class="layer path"></div>
+    <div class="stage" id="stage">
+      <div class="chest" id="chest" aria-hidden="true">
+        <img class="lid-open" src="img/chest-lid_open.webp" alt=""><img class="gold" src="img/chest-gold.webp" alt="">
+        <img src="img/chest-body.webp" alt=""><img class="lid" src="img/chest-lid.webp" alt="">
+        <div class="find"><img id="find-art" src="img/find-pine_camp-0.webp" alt=""></div>
+      </div>
+      <div class="shade"></div>
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/fox-idle-still.webp"><img class="pose p-idle on" src="img/fox-idle.webp" alt="A small orange fox standing on a forest path" width="452" height="582"></picture>
+      <img class="pose p-walk" alt=""><img class="pose p-jump" alt="">
+      <p class="bubble" id="bubble" aria-live="polite">Hi! What small thing did you do today?</p>
+    </div>
+  </div>
+
+  <div class="board-wrap wrap">
+    <div class="board">
+      <div class="panel panel-day">
+        <h2>Today</h2>
+        <div class="meter"><img src="img/energy.webp" alt="Energy"><div class="bar"><i id="energy-bar"></i></div><span id="energy">0/45</span></div>
+        <button class="routine" aria-pressed="false"><img src="img/slot-morning.webp" alt=""><span>Drink a glass of water<small>+15 energy</small></span><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span></button>
+        <button class="routine" aria-pressed="false"><img src="img/slot-afternoon.webp" alt=""><span>Tidy your desk<small>+15 energy</small></span><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span></button>
+        <button class="routine" aria-pressed="false"><img src="img/slot-evening.webp" alt=""><span>Take a short walk<small>+15 energy</small></span><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span></button>
+        <button class="push" id="go" disabled>Check off all three</button>
+      </div>
+      <div class="panel panel-walk">
+        <h2>Your fox is out exploring</h2>
+        <div class="bar"><i id="trip-bar"></i></div>
+        <p>In the app a trip takes about 45 minutes, less if you walk too. Here we skip ahead.</p>
+      </div>
+      <div class="panel panel-found">
+        <p class="where" id="found-where">Found at Red Pine Camp</p>
+        <h2 id="found-name" tabindex="-1">Golden Pinecone</h2>
+        <q id="found-says">It sparkled in the sun. I swear it winked at me!</q>
+        <button class="push" id="again">Start another day</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="islands" id="islands">
+  <div class="edge"></div>
+  <div class="side l" id="side-l" style="background-image:url(img/map-pine_camp.webp)"></div>
+  <div class="side r" id="side-r" style="background-image:url(img/map-pine_camp.webp)"></div>
+  <div class="isle-in">
+    <h2>Five islands, thirty little finds</h2>
+    <p class="lead">Your fox brings something home from every trip, and always has a thing or two to say about it. Four finds on one island open the way to the next.</p>
+    <div class="picker" role="tablist" aria-label="Islands" id="picker">
+      <button role="tab" aria-selected="true" aria-controls="isle" data-isle="pine_camp"><img src="img/island-pine_camp.webp" alt="Red Pine Camp"></button>
+      <button role="tab" aria-selected="false" aria-controls="isle" data-isle="snow_cabin"><img src="img/island-snow_cabin.webp" alt="Snowy Fox Cabin"></button>
+      <button role="tab" aria-selected="false" aria-controls="isle" data-isle="sakura_woods"><img src="img/island-sakura_woods.webp" alt="Sakura Woods"></button>
+      <button role="tab" aria-selected="false" aria-controls="isle" data-isle="amber_canyon"><img src="img/island-amber_canyon.webp" alt="Fennec Dunes"></button>
+      <button role="tab" aria-selected="false" aria-controls="isle" data-isle="star_castle"><img src="img/island-star_castle.webp" alt="Star Cloud Castle"></button>
+    </div>
+    <div class="isle" id="isle" role="tabpanel">
+      <h3 id="isle-name">Red Pine Camp</h3>
+      <p id="isle-sub">A warm campfire and pine-scented trails</p>
+      <ul class="finds" id="finds">
+        <li><button aria-pressed="true"><img src="img/find-pine_camp-0.webp" alt="">Golden Pinecone</button></li>
+        <li><button aria-pressed="false"><img src="img/find-pine_camp-1.webp" alt="">Mossy Tea Stone</button></li>
+        <li><button aria-pressed="false"><img src="img/find-pine_camp-2.webp" alt="">Firefly Lantern</button></li>
+        <li><button aria-pressed="false"><img src="img/find-pine_camp-3.webp" alt="">Red Leaf Badge</button></li>
+        <li><button aria-pressed="false"><img src="img/find-pine_camp-4.webp" alt="">Campfire Match</button></li>
+        <li><button aria-pressed="false"><img src="img/find-pine_camp-5.webp" alt="">Jar of Pine Sap</button></li>
+      </ul>
+      <p class="says" aria-live="polite"><img src="img/fur-classic.webp" alt=""><q id="find-says">It sparkled in the sun. I swear it winked at me!</q></p>
+    </div>
+  </div>
+</section>
+
+<section class="den" id="den">
+  <div class="edge"></div>
+  <div class="den-in wrap">
+    <div class="room-box">
+      <div class="room" id="room" role="img" aria-label="Your fox in its den, with a campfire, a nest and a round window">
+        <img class="bg" id="wall-art" src="img/wall-honey-day.webp" alt="" loading="lazy">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <img class="at" style="--x:55;--y:135;--w:43" src="img/light-firefly.webp" alt="" loading="lazy">
+        <img class="sit" style="--x:112;--b:317;--w:42" src="img/sill-succulent.webp" alt="" loading="lazy">
+        <img class="sit" style="--x:201;--b:418;--w:244;height:calc(80*var(--r))" src="img/rug-cream.webp" alt="" loading="lazy">
+        <img class="sit" style="--x:46;--b:404;--w:82" src="img/prop-campfire.webp" alt="" loading="lazy">
+        <img class="at" style="--x:341;--y:316;--w:76" src="img/nest.webp" alt="" loading="lazy">
+        <img class="at" style="--x:352;--y:369;--w:52" src="img/cookies.webp" alt="" loading="lazy">
+        <div class="foot"></div>
+        <div class="koko" id="koko">
+          <img id="koko-art" src="img/fox-idle-still.webp" data-live="img/fox-idle.webp" alt="" loading="lazy">
+          <img id="wear-neck" src="img/wear-cozy_scarf.webp" alt="" loading="lazy">
+          <img id="wear-face" alt="" hidden loading="lazy">
+          <img id="wear-head" src="img/wear-frog_hat.webp" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>Come home to a tree hollow</h2>
+      <p class="lead" style="margin-top:16px">Trips earn Paw Stones for outfits, fur colors, rugs, lamps and plants. Go ahead, dress your fox.</p>
+      <div class="pick" role="group" aria-label="Fur"><p class="legend">Fur</p><div class="row" id="furs">
+        <button class="chip full" aria-pressed="true" data-fur="classic"><img src="img/fur-classic.webp" alt="Classic orange" loading="lazy"></button>
+        <button class="chip full" aria-pressed="false" data-fur="arctic"><img src="img/fur-arctic.webp" alt="Arctic white" loading="lazy"></button>
+        <button class="chip full" aria-pressed="false" data-fur="fennec"><img src="img/fur-fennec.webp" alt="Fennec sand" loading="lazy"></button>
+        <button class="chip full" aria-pressed="false" data-fur="sakura"><img src="img/fur-sakura.webp" alt="Sakura pink" loading="lazy"></button>
+      </div></div>
+      <div class="pick" role="group" aria-label="Outfit"><p class="legend">Outfit</p><div class="row" id="outfits">
+        <button class="chip" aria-pressed="true" data-slot="head" data-wear="frog_hat"><img src="img/icon-frog_hat.webp" alt="Frog hat" loading="lazy"></button>
+        <button class="chip" aria-pressed="false" data-slot="head" data-wear="explorer_beret"><img src="img/icon-explorer_beret.webp" alt="Explorer beret" loading="lazy"></button>
+        <button class="chip" aria-pressed="false" data-slot="head" data-wear="feather_crown"><img src="img/icon-feather_crown.webp" alt="Golden crown" loading="lazy"></button>
+        <button class="chip" aria-pressed="false" data-slot="face" data-wear="round_glasses"><img src="img/icon-round_glasses.webp" alt="Wise glasses" loading="lazy"></button>
+        <button class="chip" aria-pressed="false" data-slot="face" data-wear="cool_shades"><img src="img/icon-cool_shades.webp" alt="Sunglasses" loading="lazy"></button>
+        <button class="chip" aria-pressed="true" data-slot="neck" data-wear="cozy_scarf"><img src="img/icon-cozy_scarf.webp" alt="Red scarf" loading="lazy"></button>
+      </div></div>
+      <div class="pick" role="group" aria-label="Walls and light"><p class="legend">Walls and light</p><div class="row" id="walls">
+        <button class="chip" aria-pressed="true" data-wall="honey" data-bg="#ffe2ad" style="background:#ffcf86"><span class="sr">Honey walls</span></button>
+        <button class="chip" aria-pressed="false" data-wall="moss" data-bg="#dcebc4" style="background:#bcd79b"><span class="sr">Moss walls</span></button>
+        <button class="chip" aria-pressed="false" data-wall="sakura" data-bg="#fddde1" style="background:#fbb9c3"><span class="sr">Sakura walls</span></button>
+        <button class="chip" id="lights" aria-pressed="false"><img src="img/slot-evening.webp" alt="Night time" loading="lazy"></button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="look" id="look">
+  <div class="wrap"><h2>A day with Fenby</h2></div>
+  <ul class="strip" tabindex="0" aria-label="App screens">
+    <li><img src="img/screen-home.webp" alt="Home screen with the fox in its den and today's routines" width="600" height="1304" loading="lazy">Check off your routines</li>
+    <li><img src="img/screen-islands.webp" alt="Map with five islands" width="600" height="1304" loading="lazy">Pick an island</li>
+    <li><img src="img/screen-story.webp" alt="The fox is back and asks a question" width="600" height="1304" loading="lazy">Hear the story</li>
+    <li><img src="img/screen-chest.webp" alt="A new find, the Bamboo Wind Chime" width="600" height="1304" loading="lazy">Open the chest</li>
+    <li><img src="img/screen-focus.webp" alt="Focus timer with the fox reading a book" width="600" height="1304" loading="lazy">Focus together</li>
+    <li><img src="img/screen-shop.webp" alt="Shop with hats, glasses and furniture" width="600" height="1304" loading="lazy">Find a new hat</li>
+  </ul>
+</section>
+
+<section class="night" id="night">
+  <div class="night-scene scene">
+    <div class="sky"></div>
+    <svg class="moon" viewBox="-60 -60 120 120" aria-hidden="true"><defs><radialGradient id="halo"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".45"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs><circle r="58" fill="url(#halo)"/><path d="M2-24A24 24 0 1 1-22 9 21 21 0 0 0 2-24Z" fill="#ffe3b0"/></svg>
+    <div class="wrap">
+      <h2>Rest counts too</h2>
+      <div class="calm">
+        <div><h3>Focus by the fire</h3><p>Pick 15, 25 or 45 minutes and the sound of a campfire, rain or the forest. It keeps playing while your screen is locked.</p></div>
+        <div><h3>Breathe together</h3><p>Follow your fox’s breath, or open the Calm Corner for a grounding exercise and a few kind words.</p></div>
+        <div><h3>Skip a day</h3><p>Nothing bad happens. Your fox never gets hurt, and Rest Day Mode is there when you’re tired.</p></div>
+      </div>
+    </div>
+    <img class="hills" src="img/hills-night.svg" alt="" loading="lazy">
+    <div class="layer far"></div><div class="layer mid"></div><div class="layer path"></div>
+    <div class="camp">
+      <div class="warm"></div>
+      <img class="fire" src="img/prop-campfire.webp" alt="" loading="lazy">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/fox-read-still.webp"><img class="reader" src="img/fox-read.webp" alt="The fox reading a book by a campfire at night" loading="lazy"></picture>
+    </div>
+  </div>
+  <div class="own wrap">
+    <h2>Your day stays on your phone</h2>
+    <div>
+      <p class="lead">There is no account and there are no ads. Your routines, moods and notes are saved on your iPhone and never sent to us. <a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Fenby</p>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy policy</a>
+    </div>
+    <div class="wrap"><p class="small">Fenby is a game for everyday wellbeing. It is not a medical app and does not replace professional help. iPhone is a trademark of Apple Inc.</p></div>
+  </footer>
+</section>
+</main>
+</body>
+</html>
