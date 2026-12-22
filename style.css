@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .hero .wrap{width:100%;position:relative;z-index:2}
 .hero-copy{padding-top:clamp(8px,3vh,40px)}
 .hero-copy .lead{margin-top:18px}
-.soon{display:inline-block;margin-top:14px;font-weight:800}
+.get{margin-top:18px;text-decoration:none}
 
 .board-wrap{margin-top:auto;padding-block:26px 34px}
 .board{width:min(100%,430px);background:var(--paper);border-radius:28px;box-shadow:0 7px 0 var(--lip);padding:20px 20px 24px;display:grid;position:relative;z-index:3}
@@ -241,7 +241,7 @@ details p{padding-bottom:6px;max-width:38em}
   .scene.hero{--tile:232px}
   .nav{gap:20px;padding-block:14px}
   .nav .wide{display:none}
-  .forest{position:relative;inset:auto;height:calc(376*var(--u) + 64px);margin-top:10px}
+  .forest{position:relative;inset:auto;height:calc(376*var(--u) + 64px);margin-top:30px}
   .sun{top:26px;right:auto;left:7%}.c1{display:none}.c2{top:72px;right:auto;left:30%}
   .hero .board-wrap{margin:0;padding-top:0;padding-bottom:34px;background:#a5cf5a}
   .board{width:100%;margin-top:calc(-34*var(--u))}
